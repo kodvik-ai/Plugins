@@ -45,9 +45,9 @@ INSTALL
 Type these two commands in the terminal (not inside Claude Code).
 
   If you got the plugin as a zip, unpack it first, for example to
-  C:\Tools\start-here-plugin, then:
+  C:\Tools\start-here, then:
 
-    claude plugin marketplace add C:\Tools\start-here-plugin
+    claude plugin marketplace add C:\Tools\start-here
     claude plugin install start-here@kodvik-tools
 
   If you got a GitHub address instead (owner/repository):
