@@ -1,0 +1,8 @@
+{
+  "name": "start-here",
+  "version": "1.0.0",
+  "description": "A start-here note for long projects: when a session opens (and after /clear) Claude Code shows where things stand, the project's main documents and workflow, and where you stopped last time.",
+  "author": {
+    "name": "Kodvik"
+  }
+}
