@@ -64,8 +64,8 @@ USE
 You do not run anything in most folders. A note is worth it only for long
 projects: a PRD, or work that runs for weeks.
 
-  - In a long project, type /start-here (or just say "set up the start-here
-    note"). Claude looks through the project, asks you a few questions
+  - In a long project, type /start-here and pick start-here:start-here from
+    the list (or just say "set up the start-here note"). Claude looks through the project, asks you a few questions
     (who uses it, which documents, what the steps are) and writes
     docs/start-here.md and NOTES.md. You read and correct them.
   - From then on the note appears every time the project opens.
