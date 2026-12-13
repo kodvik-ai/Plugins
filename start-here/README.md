@@ -129,5 +129,6 @@ WHAT IS IN THIS FOLDER
   plugins/start-here/.claude-plugin/plugin.json the plugin's name and version
   plugins/start-here/hooks/hooks.json           runs the script when a session opens
   plugins/start-here/scripts/start-here.mjs     builds what you see
+  plugins/start-here/scripts/layout.mjs         lays it out for the terminal
   plugins/start-here/skills/start-here/SKILL.md the /start-here command
   plugins/start-here/skills/save/SKILL.md       the /save command

@@ -4,9 +4,12 @@ For the maintainer only. Not included in the shared zip (see .gitattributes).
 
 ## Status (13 December 2026)
 - Version 1.2.1: the note is laid out for the terminal (blue ruled headings, lavender ▸ sub-headings, bullets, wrapping at 90 characters, a blank line under headings) and labelled items are in colour. Claude still gets plain Markdown.
-- Done: committed, pushed, installed here, local zip rebuilt and published to `kodvik-ai/claude-plugins` (13 December 2026, with the user's OK).
+- Version 1.2.2: the layout is its own file, `scripts/layout.mjs` (same output as 1.2.1, now also joins hand-wrapped lines, shows **bold**, keeps Georgian dates together and leaves code blocks alone). SurvivalGuides and ERP (Nakadi) use an identical copy in their own hooks, so their notes look the same.
+- Committed, pushed, installed here, local zip rebuilt.
+- Waiting: the copies in SurvivalGuides and ERP are not committed there: those projects commit and push only when the user says so. The public repo is still on 1.2.1.
 
 ## Next
+- Commit the layout copies in SurvivalGuides and ERP, when the user says so. Publish 1.2.2 to `kodvik-ai/claude-plugins`, after the user's OK.
 - Send the zip to a friend and the AI trainer (the user, 13 December 2026). Ideas come from their use.
 
 ## Decisions
@@ -15,11 +18,12 @@ For the maintainer only. Not included in the shared zip (see .gitattributes).
 - One-pager: `start-here-one-pager.pdf` (A4, Kodvik brand), built by `node docs/one-pager/build.mjs`. The script reads the licensed fonts from `C:\Kodvik\Brands`, so `docs/` stays out of the zip; the PDF goes in. Rebuild it when the plugin changes.
 - Folder name `C:\Kodvik\Plugins` stays (the user's decision, 12 December 2026).
 - Shared two ways: the zip `C:\Kodvik\Plugins\start-here.zip` (with the one-pager) and the public marketplace repo `kodvik-ai/claude-plugins` (local clone `C:\Kodvik\Plugins\claude-plugins`, created 13 December 2026 with the user's OK). The public repo has no PDF: it embeds parts of the licensed Typotheque fonts. MIT license, "Copyright (c) 2026 Kodvik" (the user's choice, 13 December 2026). This repo, `kodvik-ai/start-here`, stays private (maintainer notes, `docs/`).
-- Projects with their own start-here hook (SurvivalGuides, ERP) keep it; the plugin only gives Claude the rules there.
+- Projects with their own start-here hook (SurvivalGuides, ERP) keep it; the plugin only gives Claude the rules there. Their hooks lay out the note with `.claude/hooks/start-here-layout.mjs`, an identical copy of `plugins/start-here/scripts/layout.mjs` (13 December 2026). When the layout changes here, copy it to both: `C:\Kodvik\Projects\KodvikProjects\SurvivalGuides` and `C:\Kodvik\Projects\KodvikProjects\Dariali-ERP\Nakadi`.
 - No per-project status script on purpose: the plugin would run code from any cloned repo before anyone has read it.
 
 ## History
-- 1.2.1 (13 December 2026): terminal layout and colour labels (see Status). Published to `kodvik-ai/claude-plugins` together with 1.2.0.
+- 1.2.2 (13 December 2026): the layout moved into `scripts/layout.mjs`, shared with SurvivalGuides and ERP.
+- 1.2.1 (13 December 2026): terminal layout and colour labels. Published to `kodvik-ai/claude-plugins` together with 1.2.0.
 - 1.2.0 (13 December 2026): the note is also shown after compaction (`/compact` or automatic): hook matcher `startup|resume|clear|compact`. After compaction Claude is told "the conversation was just compacted".
 - 1.1.1 (13 December 2026): a project with NOTES.md (Status or Next) but no `docs/start-here.md` gets "Where things stand" and NOTES.md, plus a "type /start-here" line. Published to `kodvik-ai/claude-plugins`.
 - 1.1.0: `/save` (moved here from the user's own `~/.claude/skills`), the ✅ Saved line in the rules, and a "type /save" line at the end of the note.
