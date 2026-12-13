@@ -108,6 +108,7 @@ where they are.
 WHAT IS IN THIS FOLDER
 
   README.md                                     this file
+  LICENSE                                       MIT: free to use, copy and change
   start-here-one-pager.pdf                      what it is and is not (zip only)
   .claude-plugin/marketplace.json               the list Claude Code installs from
   plugins/start-here/.claude-plugin/plugin.json the plugin's name and version
