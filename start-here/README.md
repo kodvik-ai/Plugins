@@ -7,7 +7,8 @@ Claude does not remember earlier conversations. Every new session (and every
 /clear) starts empty: only what is written in files survives.
 
 This plugin gives each long project a "start-here note". Whenever you open the
-project in Claude Code, or type /clear, you and Claude see:
+project in Claude Code, type /clear, or the conversation is compacted
+(by /compact or automatically, when it gets long), you and Claude see:
 
   1. Where things stand: the last save point (git commit) and the files
      changed since. Read from git at that moment, so it is never out of date.

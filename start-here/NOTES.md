@@ -3,6 +3,7 @@
 For the maintainer only. Not included in the shared zip (see .gitattributes).
 
 ## Status (13 December 2026)
+- Version 1.2.0 (13 December 2026): the note is also shown after compaction (`/compact` or automatic), the hook matcher is now `startup|resume|clear|compact`. After compaction Claude is told "the conversation was just compacted" instead of "when this session started". README, skill, descriptions and one-pager updated. Committed, pushed, installed here, local zip rebuilt. Not yet published to `kodvik-ai/claude-plugins`.
 - Version 1.1.1 (13 December 2026): a project with NOTES.md (Status or Next section) but no `docs/start-here.md` now gets "Where things stand" and NOTES.md, plus a "type /start-here" line. Before, it got nothing (this repo was the case: no map, under 10 commits). Committed, pushed, installed here, new zip made and published to `kodvik-ai/claude-plugins` (13 December 2026).
 - Version 1.1.0: adds `/save` (moved here from the user's own `~/.claude/skills`), the ✅ Saved line in the rules, and a "type /save" line at the end of the note. Installed on this computer for the user (marketplace `kodvik-tools` = this folder). Claude Code runs a copy, not this folder: `C:\Users\gkavtaradze\.claude\plugins\cache\kodvik-tools\start-here\<version>`. A change here reaches it only through the update in step 4 below, plus a restart.
 - One-pager: `start-here-one-pager.pdf` (A4, Kodvik brand), built by `node docs/one-pager/build.mjs`. The script reads the licensed fonts from `C:\Kodvik\Brands`, so `docs/` stays out of the zip; the PDF goes in. Rebuild it when the plugin changes.
@@ -12,6 +13,7 @@ For the maintainer only. Not included in the shared zip (see .gitattributes).
 - No per-project status script on purpose: the plugin would run code from any cloned repo before anyone has read it.
 
 ## Next
+- Publish 1.2.0 to `kodvik-ai/claude-plugins` (step 5 below), after the user's OK.
 - Send the zip to a friend and the AI trainer (the user, 13 December 2026). Ideas come from their use.
 
 ## How to make a new zip and publish

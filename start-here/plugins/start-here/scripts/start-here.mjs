@@ -1,4 +1,5 @@
-// Claude Code SessionStart hook of the start-here plugin. Runs when any project opens, after /resume and after /clear.
+// Claude Code SessionStart hook of the start-here plugin. Runs when any project opens, after /resume, after /clear
+// and after the conversation is compacted (by /compact or automatically).
 //
 // - The project has docs/start-here.md: shows where things stand (the last commit and uncommitted files, read from git
 //   at that moment), the note itself, and the Status and Next sections of NOTES.md. Claude also gets the working rules.
@@ -138,11 +139,15 @@ const closing = "Before you close the session: type /save and wait for ✅ Saved
 const message = [title, stand, note, notes, closing].filter(Boolean).join("\n\n");
 
 // What Claude is told: the rules and the whole message, unless NOTES.md has grown so much that it would be cut off.
+const when =
+  input.source === "compact"
+    ? "The conversation was just compacted, and the user was shown again"
+    : "When this session started, the user was shown";
 const pointer = hasMap
-  ? "When this session started, the user was shown: where things stand (read at that moment), " +
+  ? `${when}: where things stand (read at that moment), ` +
     "docs/start-here.md (main documents and workflow) and the Status and Next sections of NOTES.md. " +
     "Follow that workflow, and read NOTES.md before starting work."
-  : "When this session started, the user was shown: where things stand (read at that moment) " +
+  : `${when}: where things stand (read at that moment) ` +
     "and the Status and Next sections of NOTES.md. The project has no docs/start-here.md yet: " +
     "do not create it unasked; the user can type /start-here. Read NOTES.md before starting work.";
 const additionalContext =

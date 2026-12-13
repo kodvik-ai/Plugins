@@ -9,7 +9,7 @@
       "name": "start-here",
       "displayName": "Start here",
       "source": "./plugins/start-here",
-      "description": "A start-here note for long projects, shown when a session opens and after /clear"
+      "description": "A start-here note for long projects, shown when a session opens, after /clear and after compaction"
     }
   ]
 }
