@@ -30,7 +30,7 @@ const STEPS = [
   ['01', 'The note', `${c('/start-here')}, once per project`,
     `Claude asks a few questions and writes two files: ${c('docs/start-here.md')}, the map of main documents and workflow, and ${c('NOTES.md')}, where we stopped and what is next.`],
   ['02', 'The display', 'automatic, every session',
-    `When a session opens, after ${c('/clear')} or compaction, you and Claude see the last save point (read live from git), the map, and the Status and Next of ${c('NOTES.md')}.`],
+    `When a session opens, after ${c('/clear')} or compaction, you and Claude see the last save point (read live from git), the map, and the Status and Next of ${c('NOTES.md')}, with open items in red.`],
   ['03', 'The save', `${c('/save')}, before you close`,
     `Claude writes down what is still only in the chat, updates ${c('NOTES.md')}, commits, pushes and replies <b>✅&nbsp;Saved</b>. Closing then loses nothing.`],
 ];

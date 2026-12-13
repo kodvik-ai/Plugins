@@ -1,6 +1,6 @@
 {
   "name": "start-here",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A start-here note for long projects: when a session opens (and after /clear or compaction) Claude Code shows where things stand, the project's main documents and workflow, and where you stopped last time. /save makes a save point before you close.",
   "author": {
     "name": "Kodvik"

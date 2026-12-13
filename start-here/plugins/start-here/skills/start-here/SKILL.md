@@ -58,6 +58,8 @@ For <next person>:
 
 ## Status (<date>)
 - <what exists and works now, a few lines>
+- Waiting: <an answer or a person we are waiting for, if any>
+- Open: <an unresolved question or problem, if any>
 
 ## Next
 1. <the next step>
@@ -66,4 +68,6 @@ For <next person>:
 ## <Other sections as needed: plans, decisions, open questions>
 ```
 
-Keep the `## Status` and `## Next` headings exactly (a date in brackets after Status is fine): the plugin finds them by name. Keep those two sections short; longer material goes into its own section.
+Keep the `## Status` and `## Next` headings exactly (a date in brackets after Status is fine): the plugin finds them by name. Keep those two sections short; longer material goes into its own section (a version history, for example, goes under `## History`, which the note lists by title only).
+
+Labels: an item that starts with `Open:`, `Blocked:` or `Critical:` is shown in red, `Waiting:` in amber and `Done:` in grey. Use them only where they fit (red should stay rare) and keep them in English, whatever language the notes are in.

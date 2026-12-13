@@ -16,6 +16,17 @@ project in Claude Code, type /clear, or the conversation is compacted
      person who uses them, and the workflow step by step.
   3. Where we stopped (NOTES.md): its "Status" and "Next" sections.
 
+In the terminal the note is laid out for reading: blue ruled lines for the
+sections, bullets, and colour for items that start with a label:
+
+  Open:  Blocked:  Critical:    red     unresolved, stuck or critical
+  Waiting:                      amber   waiting on a person or an answer
+  Done:                         grey    finished, kept for the record
+
+Uncommitted files show in amber, "nothing changed" in green. Claude writes
+the labels when it updates NOTES.md; you can write them too. Claude itself
+reads the same note as plain text.
+
 Claude also gets the working rules: keep NOTES.md up to date at every save
 point (each commit, each decision), keep decisions in files, not only in the
 conversation, and end each save point with the line "✅ Saved: ...".
