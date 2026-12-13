@@ -5,7 +5,6 @@ For the maintainer only. Not included in the shared zip (see .gitattributes).
 ## Status (13 December 2026)
 - Version 1.2.2: the layout is its own file, `scripts/layout.mjs` (same output as 1.2.1, now also joins hand-wrapped lines, shows **bold**, keeps Georgian dates together and leaves code blocks alone). SurvivalGuides and ERP (Nakadi) use an identical copy in their own hooks, so their notes look the same.
 - Done: committed, pushed, installed here, zip rebuilt and published to `kodvik-ai/claude-plugins`. The layout copies are committed and pushed in SurvivalGuides and ERP (13 December 2026, with the user's OK).
-
 - Done: the map `docs/start-here.md` (main documents and workflow) written, with the user's OK (13 December 2026). It stays out of the zip, like all of `docs/`.
 
 ## Next
