@@ -4,6 +4,8 @@
 //   at that moment), the note itself, and the Status and Next sections of NOTES.md. Claude also gets the working rules.
 // - The project has its own start-here hook (.claude/hooks/start-here.mjs): shows nothing (that hook does), and only
 //   gives Claude the working rules.
+// - No docs/start-here.md, but a NOTES.md with a Status or Next section: shows the same without the map, and a line
+//   that /start-here adds one. A NOTES.md without those sections is not ours and is ignored.
 // - No note, but a git history of 10 or more commits: a one-line hint to type /start-here.
 // - Anything else, or a .claude/start-here-off file in the project: nothing at all.
 import { existsSync, readFileSync } from "node:fs";
@@ -64,8 +66,16 @@ if (exists(".claude/hooks/start-here.mjs")) {
   send({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: RULES } });
 }
 
+// NOTES.md split into its "## " sections; Status and Next are the ones shown in full.
+const notesSections = read("NOTES.md")
+  .split(/^(?=## )/m)
+  .filter((s) => s.startsWith("## "));
+const isCurrent = (s) => /^## (Status|Next)\b/.test(s);
+const hasMap = exists("docs/start-here.md");
+const hasNotes = notesSections.some(isCurrent);
+
 // No note yet: a hint in projects with some history, otherwise nothing.
-if (!exists("docs/start-here.md")) {
+if (!hasMap && !hasNotes) {
   const commits = Number(git("rev-list", "--count", "HEAD"));
   if (!(commits >= HINT_FROM_COMMITS)) process.exit(0);
   send({
@@ -103,17 +113,16 @@ const stand = ["## Where things stand", ...gitLines()].join("\n");
 // --- 2. the note: its title becomes the heading, the rest is shown without comments
 const raw = read("docs/start-here.md").replace(/<!--[\s\S]*?-->/g, "");
 const title = raw.match(/^# (.+)$/m)?.[1].trim() || `${basename(root)}: start here`;
-const note = raw.replace(/^# .*$/m, "").replace(/\n{3,}/g, "\n\n").trim();
+const note = hasMap
+  ? raw.replace(/^# .*$/m, "").replace(/\n{3,}/g, "\n\n").trim()
+  : "No map yet (docs/start-here.md, the main documents and workflow): type /start-here to add one.";
 
 // --- 3. NOTES.md: the Status and Next sections in full, the others by title
 let notes;
 if (!exists("NOTES.md")) {
   notes = "## Where we stopped (NOTES.md)\n\nNOTES.md does not exist yet.";
 } else {
-  const sections = read("NOTES.md")
-    .split(/^(?=## )/m)
-    .filter((s) => s.startsWith("## "));
-  const isCurrent = (s) => /^## (Status|Next)\b/.test(s);
+  const sections = notesSections;
   const current = sections.filter(isCurrent).map((s) => s.replace(/^## /, "### ").trim());
   const others = sections
     .filter((s) => !isCurrent(s))
@@ -129,13 +138,16 @@ const closing = "Before you close the session: type /save and wait for ✅ Saved
 const message = [title, stand, note, notes, closing].filter(Boolean).join("\n\n");
 
 // What Claude is told: the rules and the whole message, unless NOTES.md has grown so much that it would be cut off.
-const pointer =
-  "When this session started, the user was shown: where things stand (read at that moment), " +
-  "docs/start-here.md (main documents and workflow) and the Status and Next sections of NOTES.md. " +
-  "Follow that workflow, and read NOTES.md before starting work.";
+const pointer = hasMap
+  ? "When this session started, the user was shown: where things stand (read at that moment), " +
+    "docs/start-here.md (main documents and workflow) and the Status and Next sections of NOTES.md. " +
+    "Follow that workflow, and read NOTES.md before starting work."
+  : "When this session started, the user was shown: where things stand (read at that moment) " +
+    "and the Status and Next sections of NOTES.md. The project has no docs/start-here.md yet: " +
+    "do not create it unasked; the user can type /start-here. Read NOTES.md before starting work.";
 const additionalContext =
   message.length < 8000
     ? `${pointer}\n\n${RULES}\n\nThis is what they saw:\n\n${message}`
-    : `${pointer} Read docs/start-here.md too.\n\n${RULES}\n\n${stand}`;
+    : `${pointer}${hasMap ? " Read docs/start-here.md too." : ""}\n\n${RULES}\n\n${stand}`;
 
 send({ systemMessage: message, hookSpecificOutput: { hookEventName: "SessionStart", additionalContext } });

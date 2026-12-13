@@ -36,7 +36,10 @@ Both, in two layers:
   The note (the content)       one per project: docs/start-here.md and NOTES.md
 
 The plugin runs in every project you open, but shows something only where a
-note exists. Projects without one are not affected.
+note exists. Projects without one are not affected. A project with only
+NOTES.md (with a "## Status" or "## Next" section) and no docs/start-here.md
+still gets "Where things stand" and "Where we stopped", plus a line that
+/start-here adds the map.
 
 
 WHAT YOU NEED
