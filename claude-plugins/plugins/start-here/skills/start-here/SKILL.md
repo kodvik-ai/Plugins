@@ -1,11 +1,11 @@
 ---
 name: start-here
-description: Set up or revise the start-here note of a long project (docs/start-here.md, the map of main documents and workflow, and NOTES.md, where we stopped and what is next), which the start-here plugin shows whenever a session opens and after /clear. Use when the user types /start-here, asks to set up, create or fix a start-here note, or agrees to the offer of one.
+description: Set up or revise the start-here note of a long project (docs/start-here.md, the map of main documents and workflow, and NOTES.md, where we stopped and what is next), which the start-here plugin shows whenever a session opens, after /clear and after compaction. Use when the user types /start-here, asks to set up, create or fix a start-here note, or agrees to the offer of one.
 ---
 
 # Set up a start-here note
 
-The start-here plugin shows two files of the project every time a session opens and after `/clear`:
+The start-here plugin shows two files of the project every time a session opens, after `/clear` and after compaction:
 
 - `docs/start-here.md`: **the map.** The main documents, listed for each person who uses them, and the workflow step by step. It rarely changes.
 - `NOTES.md` (project root): **where we stopped.** Its `## Status` and `## Next` sections are shown in full; other sections are listed by title. It changes every session.
@@ -24,7 +24,7 @@ Above them the plugin adds "Where things stand": the last commit and the uncommi
 3. **Write both files** with the templates below, in the language the user writes in. Short and concrete: real file names and links, real commands.
 4. **Show the user** both files and fix what they correct.
 5. **Save.** If the project is a git repository, offer to commit the two files (they belong in git, not in .gitignore). If it is not, mention that "Where things stand" will show more once it is (`git init`), but do not run it unasked.
-6. **Tell the user** that the note now appears whenever this project opens and after `/clear`, and that `NOTES.md` will be kept up to date at every save point.
+6. **Tell the user** that the note now appears whenever this project opens, after `/clear` and after compaction, and that `NOTES.md` will be kept up to date at every save point.
 
 If the project has its own hook at `.claude/hooks/start-here.mjs`, the plugin leaves the display to that hook: write the files, but do not change the hook.
 
@@ -58,6 +58,8 @@ For <next person>:
 
 ## Status (<date>)
 - <what exists and works now, a few lines>
+- Waiting: <an answer or a person we are waiting for, if any>
+- Open: <an unresolved question or problem, if any>
 
 ## Next
 1. <the next step>
@@ -66,4 +68,6 @@ For <next person>:
 ## <Other sections as needed: plans, decisions, open questions>
 ```
 
-Keep the `## Status` and `## Next` headings exactly (a date in brackets after Status is fine): the plugin finds them by name. Keep those two sections short; longer material goes into its own section.
+Keep the `## Status` and `## Next` headings exactly (a date in brackets after Status is fine): the plugin finds them by name. Keep those two sections short; longer material goes into its own section (a version history, for example, goes under `## History`, which the note lists by title only).
+
+Labels: an item that starts with `Open:`, `Blocked:` or `Critical:` is shown in red, `Waiting:` in amber and `Done:` in grey. Use them only where they fit (red should stay rare) and keep them in English, whatever language the notes are in.

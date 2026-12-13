@@ -7,13 +7,25 @@ Claude does not remember earlier conversations. Every new session (and every
 /clear) starts empty: only what is written in files survives.
 
 This plugin gives each long project a "start-here note". Whenever you open the
-project in Claude Code, or type /clear, you and Claude see:
+project in Claude Code, type /clear, or the conversation is compacted
+(by /compact or automatically, when it gets long), you and Claude see:
 
   1. Where things stand: the last save point (git commit) and the files
      changed since. Read from git at that moment, so it is never out of date.
   2. The map (docs/start-here.md): the main documents, listed for each
      person who uses them, and the workflow step by step.
   3. Where we stopped (NOTES.md): its "Status" and "Next" sections.
+
+In the terminal the note is laid out for reading: blue ruled lines for the
+sections, bullets, and colour for items that start with a label:
+
+  Open:  Blocked:  Critical:    red     unresolved, stuck or critical
+  Waiting:                      amber   waiting on a person or an answer
+  Done:                         grey    finished, kept for the record
+
+Uncommitted files show in amber, "nothing changed" in green. Claude writes
+the labels when it updates NOTES.md; you can write them too. Claude itself
+reads the same note as plain text.
 
 Claude also gets the working rules: keep NOTES.md up to date at every save
 point (each commit, each decision), keep decisions in files, not only in the

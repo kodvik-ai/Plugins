@@ -1,9 +1,9 @@
 {
-  "description": "Shows the project's start-here note when a session opens, resumes or is cleared",
+  "description": "Shows the project's start-here note when a session opens, resumes, is cleared or is compacted",
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|resume|clear",
+        "matcher": "startup|resume|clear|compact",
         "hooks": [
           {
             "type": "command",
