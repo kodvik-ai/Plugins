@@ -1,0 +1,17 @@
+{
+  "description": "Shows the project's start-here note when a session opens, resumes, is cleared or is compacted",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/start-here.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
