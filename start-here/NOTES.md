@@ -4,11 +4,9 @@ For the maintainer only. Not included in the shared zip (see .gitattributes).
 
 ## Status (13 December 2026)
 - Version 1.2.1: the note is laid out for the terminal (blue ruled headings, lavender ▸ sub-headings, bullets, wrapping at 90 characters, a blank line under headings) and labelled items are in colour. Claude still gets plain Markdown.
-- Committed, pushed and installed here; local zip rebuilt.
-- Waiting: the public repo `kodvik-ai/claude-plugins` is still on 1.1.1. Publishing needs the user's OK.
+- Done: committed, pushed, installed here, local zip rebuilt and published to `kodvik-ai/claude-plugins` (13 December 2026, with the user's OK).
 
 ## Next
-- Publish 1.2.1 to `kodvik-ai/claude-plugins` (step 5 below), after the user's OK.
 - Send the zip to a friend and the AI trainer (the user, 13 December 2026). Ideas come from their use.
 
 ## Decisions
@@ -21,7 +19,7 @@ For the maintainer only. Not included in the shared zip (see .gitattributes).
 - No per-project status script on purpose: the plugin would run code from any cloned repo before anyone has read it.
 
 ## History
-- 1.2.1 (13 December 2026): terminal layout and colour labels (see Status).
+- 1.2.1 (13 December 2026): terminal layout and colour labels (see Status). Published to `kodvik-ai/claude-plugins` together with 1.2.0.
 - 1.2.0 (13 December 2026): the note is also shown after compaction (`/compact` or automatic): hook matcher `startup|resume|clear|compact`. After compaction Claude is told "the conversation was just compacted".
 - 1.1.1 (13 December 2026): a project with NOTES.md (Status or Next) but no `docs/start-here.md` gets "Where things stand" and NOTES.md, plus a "type /start-here" line. Published to `kodvik-ai/claude-plugins`.
 - 1.1.0: `/save` (moved here from the user's own `~/.claude/skills`), the ✅ Saved line in the rules, and a "type /save" line at the end of the note.
