@@ -15,7 +15,7 @@ For the people you share it with (a friend, the AI trainer):
 
 - `README.md`: what the plugin does, how to install, update and remove it.
 - `C:\Kodvik\Plugins\start-here.zip`: the plugin with the README and the one-pager.
-- https://github.com/kodvik-ai/claude-plugins: the public copy they install from (no one-pager).
+- https://github.com/kodvik-ai/Plugins: the public repo they install from (its `claude-plugins/` folder, no one-pager).
 
 ## Workflow
 

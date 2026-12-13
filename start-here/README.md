@@ -69,7 +69,7 @@ Type these two commands in the terminal (not inside Claude Code).
 
   From GitHub (recommended: updates reach you with one command):
 
-    claude plugin marketplace add kodvik-ai/claude-plugins
+    claude plugin marketplace add kodvik-ai/Plugins
     claude plugin install start-here@kodvik-tools
 
   If you got the plugin as a zip, unpack it first, for example to
