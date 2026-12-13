@@ -23,9 +23,9 @@ Before you close a session, type /save: Claude writes down anything still
 only in the chat, updates NOTES.md, commits and pushes, and answers with
 "✅ Saved". When you see it, closing loses nothing.
 
-The one-page overview (start-here-one-pager.pdf, next to this file) explains
-what the plugin is and is not, and how it compares with what Claude Code
-already has built in.
+If you got the plugin as a zip, the one-page overview next to this file
+(start-here-one-pager.pdf) explains what the plugin is and is not, and how
+it compares with what Claude Code already has built in.
 
 
 IS IT GLOBAL OR PER PROJECT?
@@ -52,15 +52,15 @@ INSTALL
 
 Type these two commands in the terminal (not inside Claude Code).
 
+  From GitHub (recommended: updates reach you with one command):
+
+    claude plugin marketplace add kodvik-ai/claude-plugins
+    claude plugin install start-here@kodvik-tools
+
   If you got the plugin as a zip, unpack it first, for example to
   C:\Tools\start-here, then:
 
     claude plugin marketplace add C:\Tools\start-here
-    claude plugin install start-here@kodvik-tools
-
-  If you got a GitHub address instead (owner/repository):
-
-    claude plugin marketplace add <owner>/<repository>
     claude plugin install start-here@kodvik-tools
 
 Then restart Claude Code. Inside Claude Code, /plugin shows that
@@ -108,7 +108,7 @@ where they are.
 WHAT IS IN THIS FOLDER
 
   README.md                                     this file
-  start-here-one-pager.pdf                      what it is and is not, on one page
+  start-here-one-pager.pdf                      what it is and is not (zip only)
   .claude-plugin/marketplace.json               the list Claude Code installs from
   plugins/start-here/.claude-plugin/plugin.json the plugin's name and version
   plugins/start-here/hooks/hooks.json           runs the script when a session opens
