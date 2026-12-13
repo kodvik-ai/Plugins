@@ -8,6 +8,7 @@ For the maintainer only. Not included in the shared zip (see .gitattributes).
 - Done: the map `docs/start-here.md` (main documents and workflow) written, with the user's OK (13 December 2026). It stays out of the zip, like all of `docs/`.
 - Done (14 December 2026): `kodvik-ai/start-here` and `kodvik-ai/claude-plugins` merged into the public repo `kodvik-ai/Plugins`. The install command is now `claude plugin marketplace add kodvik-ai/Plugins`.
 - Done (14 December 2026): the published copy `claude-plugins/` removed (it duplicated this folder). The root catalog now points straight at `start-here/plugins/start-here`, so pushing is publishing.
+- Done (14 December 2026): the one-pager's Install box now shows the GitHub install (`kodvik-ai/Plugins`, recommended: it updates) with the zip folder as a grey fallback line, and the footer links the repo. PDF rebuilt (no line-break warnings, 0 mm free at the bottom: the page is full, so anything added must replace something).
 
 ## Next
 - Send the zip to a friend and the AI trainer (the user, 13 December 2026). Ideas come from their use. The zip was deleted on 14 December 2026 (the user's choice): build it first, steps 2 and 3 of "How to make a new zip and publish".

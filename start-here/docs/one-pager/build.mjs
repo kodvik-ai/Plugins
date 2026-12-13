@@ -134,11 +134,12 @@ ${COMPARE.map(([n, k, m, a]) => `<tr><td class="name">${name(n)}</td><td>${k}</t
 
 <section class="block install"><div><h4 class="sec">Install</h4>
 <p>Needs Claude Code and Node.js; Git is recommended. Run the two commands, restart Claude Code, then type ${c('/start-here')} in a long project.</p></div>
-<pre><span class="dim"># once per computer</span>
-claude plugin marketplace add &lt;unpacked folder&gt;
-claude plugin install start-here@kodvik-tools</pre></section>
+<pre><span class="dim"># once per computer, from GitHub (recommended)</span>
+claude plugin marketplace add kodvik-ai/Plugins
+claude plugin install start-here@kodvik-tools
+<span class="dim"># from the zip: add &lt;unpacked folder&gt; instead</span></pre></section>
 
-<div class="foot"><span>Kodvik ∙ Start here ${VERSION}</span><span>Full install guide: README.md in the zip</span></div>
+<div class="foot"><span>Kodvik ∙ Start here ${VERSION}</span><span>Full install guide: README.md ∙ github.com/kodvik-ai/Plugins</span></div>
 </section></body></html>`;
 
 if (process.env.ONE_PAGER_HTML) writeFileSync(process.env.ONE_PAGER_HTML, html);
