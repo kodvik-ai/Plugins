@@ -16,8 +16,16 @@ project in Claude Code, or type /clear, you and Claude see:
   3. Where we stopped (NOTES.md): its "Status" and "Next" sections.
 
 Claude also gets the working rules: keep NOTES.md up to date at every save
-point (each commit, each decision), and keep decisions in files, not only in
-the conversation.
+point (each commit, each decision), keep decisions in files, not only in the
+conversation, and end each save point with the line "✅ Saved: ...".
+
+Before you close a session, type /save: Claude writes down anything still
+only in the chat, updates NOTES.md, commits and pushes, and answers with
+"✅ Saved". When you see it, closing loses nothing.
+
+The one-page overview (start-here-one-pager.pdf, next to this file) explains
+what the plugin is and is not, and how it compares with what Claude Code
+already has built in.
 
 
 IS IT GLOBAL OR PER PROJECT?
@@ -70,6 +78,8 @@ projects: a PRD, or work that runs for weeks.
     docs/start-here.md and NOTES.md. You read and correct them.
   - From then on the note appears every time the project opens.
   - Claude keeps NOTES.md up to date as you work.
+  - Before you close a session, type /save and pick start-here:save from
+    the list. Wait for "✅ Saved".
 
 You do not have to remember it: in a folder with 10 or more commits and no
 note, the plugin shows a one-line hint. To stop the hint in a project, create
@@ -98,8 +108,10 @@ where they are.
 WHAT IS IN THIS FOLDER
 
   README.md                                     this file
+  start-here-one-pager.pdf                      what it is and is not, on one page
   .claude-plugin/marketplace.json               the list Claude Code installs from
   plugins/start-here/.claude-plugin/plugin.json the plugin's name and version
   plugins/start-here/hooks/hooks.json           runs the script when a session opens
   plugins/start-here/scripts/start-here.mjs     builds what you see
   plugins/start-here/skills/start-here/SKILL.md the /start-here command
+  plugins/start-here/skills/save/SKILL.md       the /save command

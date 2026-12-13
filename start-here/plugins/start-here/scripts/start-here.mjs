@@ -54,7 +54,8 @@ const RULES = `Start-here rules (from the start-here plugin):
 - NOTES.md says where we stopped and what is next. Keep its "## Status" and "## Next" sections short and keep those two headings: the hook shows them when a session opens. Other sections (plans, decisions) are listed by title only.
 - Update NOTES.md at every save point (each commit, each decision), not only at the end of the session: a session can close at any moment, and only what is in files survives.
 - Nothing stays only in the conversation: decisions go into the project's documents, and where we stopped goes into NOTES.md.
-- Both files belong to the project and go into git, not into .gitignore.`;
+- Both files belong to the project and go into git, not into .gitignore.
+- After each save point (NOTES.md updated, committed and, where there is a remote, pushed), end the reply with one line: ✅ Saved: NOTES.md updated, committed and pushed ("<commit subject>"). If a step failed, write no ✅ and say what is not saved. The user can ask for a save point at any time with /save.`;
 
 if (exists(".claude/start-here-off")) process.exit(0);
 
@@ -124,7 +125,8 @@ if (!exists("NOTES.md")) {
   ].join("\n\n");
 }
 
-const message = [title, stand, note, notes].filter(Boolean).join("\n\n");
+const closing = "Before you close the session: type /save and wait for ✅ Saved.";
+const message = [title, stand, note, notes, closing].filter(Boolean).join("\n\n");
 
 // What Claude is told: the rules and the whole message, unless NOTES.md has grown so much that it would be cut off.
 const pointer =
