@@ -14,7 +14,7 @@ For you (the maintainer):
 For the people you share it with (a friend, the AI trainer):
 
 - `README.md`: what the plugin does, how to install, update and remove it.
-- `C:\Kodvik\Plugins\start-here.zip`: the plugin with the README and the one-pager.
+- `C:\Kodvik\Plugins\start-here.zip`: the plugin with the README and the one-pager. Built only when it is to be sent (steps in `NOTES.md`), not kept.
 - https://github.com/kodvik-ai/Plugins: the public repo they install from (this folder, no one-pager). What you push there reaches them on their next update.
 
 ## Workflow
