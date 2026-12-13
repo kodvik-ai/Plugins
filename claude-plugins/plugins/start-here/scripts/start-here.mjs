@@ -15,6 +15,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { basename, join } from "node:path";
+import { layout } from "./layout.mjs";
 
 const HINT_FROM_COMMITS = 10;
 
@@ -159,113 +160,5 @@ const additionalContext =
     ? `${pointer}\n\n${RULES}\n\nThis is what they saw:\n\n${message}`
     : `${pointer}${hasMap ? " Read docs/start-here.md too." : ""}\n\n${RULES}\n\n${stand}`;
 
-// --- What the user sees: the same message, laid out for the terminal. Claude's copy above stays plain Markdown.
-// Headings become ruled lines and ▸ markers, list items get bullets, long lines wrap with a hanging indent, and a few
-// fixed labels at the start of an item give it a colour (see LABELS).
-const paint = (code, text) => `\x1b[${code}m${text}\x1b[0m`;
-const rgb = (r, g, b) => `38;2;${r};${g};${b}`;
-const BLUE = "1;94", LAVENDER = `1;${rgb(198, 160, 246)}`, RED = rgb(232, 125, 125), AMBER = rgb(229, 192, 123),
-  GREEN = rgb(152, 195, 121), DIM = "2";
-const LABELS = [
-  [/^(Open|Blocked|Critical):/i, RED],   // unresolved, stuck or critical
-  [/^Waiting:/i, AMBER],                 // waiting on a person or an answer
-  [/^Done:/i, DIM],                      // finished, kept for the record
-];
-const WIDTH = 90, RULE_WIDTH = 48;
-
-// Wrapping follows the typography rules: a date, "a/an/the" with the next word and a `code` span never split,
-// and the last line of an item is never a single word.
-const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
-const DAY_MONTH = new RegExp(`^(${MONTHS})\\b`), MONTH_END = new RegExp(`^\\(?(\\d{1,2} )?(${MONTHS})$`);
-function tokens(text) {
-  const raw = text.split(/ +/).filter(Boolean);
-  const out = [];
-  const ticks = (x) => (x.match(/`/g) || []).length;
-  for (let i = 0; i < raw.length; i++) {
-    let t = raw[i];
-    while (ticks(t) % 2 === 1 && i + 1 < raw.length) t += " " + raw[++i];
-    out.push(t);
-  }
-  for (let i = 0; i < out.length - 1; i++) {
-    const glue =
-      (/^\(?\d{1,2}$/.test(out[i]) && DAY_MONTH.test(out[i + 1])) ||
-      (MONTH_END.test(out[i]) && /^\d{4}\b/.test(out[i + 1])) ||
-      /^(a|an|the)$/i.test(out[i]);
-    if (glue) {
-      out.splice(i, 2, `${out[i]} ${out[i + 1]}`);
-      i--;
-    }
-  }
-  return out;
-}
-function wrap(text, width) {
-  const lines = [[]];
-  let len = 0;
-  for (const t of tokens(text)) {
-    const cur = lines[lines.length - 1];
-    if (cur.length && len + 1 + t.length > width) {
-      lines.push([t]);
-      len = t.length;
-    } else {
-      len += (cur.length ? 1 : 0) + t.length;
-      cur.push(t);
-    }
-  }
-  const last = lines[lines.length - 1], prev = lines[lines.length - 2];
-  if (prev && last.length === 1 && prev.length > 2) last.unshift(prev.pop());
-  return lines.map((l) => l.join(" "));
-}
-
-// The colour of a line's text, and how many of its first characters are a label to print in bold.
-function style(body) {
-  if (body.startsWith("Changed since then, not committed:")) return [AMBER, 0];
-  if (body === "Changed since then: nothing") return [GREEN, 0];
-  if (/^(Also in NOTES\.md:|Before you close the session:)/.test(body)) return [DIM, 0];
-  for (const [re, code] of LABELS) {
-    const m = body.match(re);
-    if (m) return [code, code === DIM ? 0 : m[0].length];
-  }
-  return [null, 0];
-}
-
-const ITEM = /^(\s*)([-*] |\d+\. )(.*)$/;
-function render(text) {
-  const lines = text.split("\n");
-  const out = [];
-  lines.forEach((line, i) => {
-    const next = lines[i + 1];
-    const section = line.match(/^## (Where things stand|Where we stopped)(.*)$/);
-    if (section) {
-      const t = `━━ ${section[1].toUpperCase()}${section[2]} `;
-      out.push(paint(BLUE, t + "━".repeat(Math.max(3, RULE_WIDTH - t.length))));
-      if (next) out.push("");
-      return;
-    }
-    const head = line.match(/^#{2,4} (.+)$/);
-    if (head) {
-      out.push(paint(LAVENDER, `▸ ${head[1]}`));
-      if (next) out.push("");
-      return;
-    }
-    const item = line.match(ITEM);
-    const [indent, mark, body] = item ? item.slice(1) : ["", "", line];
-    const first = indent + (/\d/.test(mark) ? mark : indent ? "◦ " : "• ");
-    const hang = item ? " ".repeat(first.length) : "";
-    const [code, bold] = style(body);
-    const wrapped = body ? wrap(body, WIDTH - (item ? first.length : 0)) : [""];
-    wrapped.forEach((w, k) => {
-      const txt = code && k === 0 && bold ? paint("1", w.slice(0, bold)) + `\x1b[${code}m` + w.slice(bold) : w;
-      out.push((k ? hang : item ? first : "") + (code ? paint(code, txt) : txt));
-    });
-    // A blank line between the items of a list in which any item is longer than one line.
-    if (item && next && ITEM.test(next) && !/^\s/.test(next)) {
-      let j = i, k = i;
-      while (j > 0 && ITEM.test(lines[j - 1])) j--;
-      while (k + 1 < lines.length && ITEM.test(lines[k + 1])) k++;
-      if (lines.slice(j, k + 1).some((l) => l.length > WIDTH)) out.push("");
-    }
-  });
-  return out.join("\n");
-}
-
-send({ systemMessage: render(message), hookSpecificOutput: { hookEventName: "SessionStart", additionalContext } });
+// What the user sees: the same message, laid out for the terminal (layout.mjs). Claude's copy above stays plain.
+send({ systemMessage: layout(message), hookSpecificOutput: { hookEventName: "SessionStart", additionalContext } });
