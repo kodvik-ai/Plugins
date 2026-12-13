@@ -15,7 +15,7 @@ For the people you share it with (a friend, the AI trainer):
 
 - `README.md`: what the plugin does, how to install, update and remove it.
 - `C:\Kodvik\Plugins\start-here.zip`: the plugin with the README and the one-pager.
-- https://github.com/kodvik-ai/Plugins: the public repo they install from (its `claude-plugins/` folder, no one-pager).
+- https://github.com/kodvik-ai/Plugins: the public repo they install from (this folder, no one-pager). What you push there reaches them on their next update.
 
 ## Workflow
 
@@ -24,6 +24,6 @@ For the people you share it with (a friend, the AI trainer):
 3. Test: `echo '{"source":"startup"}' | node plugins/start-here/scripts/start-here.mjs` shows the output. Then open a new session here with `claude`: on this computer the hook runs straight from this folder. A session that is already open keeps the old hook.
 4. If `layout.mjs` changed, copy it to SurvivalGuides and ERP.
 5. If what users see changed, update `README.md`, the skills and the one-pager (`node docs/one-pager/build.mjs`).
-6. Raise the version in `plugin.json`, commit and push.
-7. Make the zip, and publish when the user says so: "How to make a new zip and publish" in `NOTES.md`.
+6. Raise the version in `plugin.json` and commit.
+7. Push (this publishes it) and make the zip, when the user says so: "How to make a new zip and publish" in `NOTES.md`.
 8. Before the session ends: `/save`.

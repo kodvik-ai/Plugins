@@ -8,7 +8,7 @@
     {
       "name": "start-here",
       "displayName": "Start here",
-      "source": "./claude-plugins/plugins/start-here",
+      "source": "./start-here/plugins/start-here",
       "description": "A start-here note for long projects, shown when a session opens, after /clear and after compaction"
     }
   ]
